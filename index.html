@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Analyse relationnelle - Bilan & conseil</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Animation douce pour les barres de progression */
+        .progress-fill {
+            transition: width 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        input:focus, select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #f472b6;
+            border-color: #ec4899;
+        }
+        button:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-100 via-pink-50 to-red-50 min-h-screen py-8 px-4 font-sans antialiased">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Carte principale -->
+        <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden border border-white/40">
+
+            <!-- En-tête sobre sans icônes -->
+            <div class="bg-gradient-to-r from-rose-500 to-pink-600 px-6 py-8 text-center">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Bilan relationnel Crée par Giscard</h1>
+                <p class="text-rose-100 mt-2 text-lg font-medium">Évaluation personnalisée & recommandation</p>
+                <p class="text-rose-50/80 text-sm mt-1">Basée sur l'alchimie, l'entente et le vécu</p>
+            </div>
+
+            <!-- Deux colonnes -->
+            <div class="flex flex-col lg:flex-row gap-6 p-6 md:p-8">
+
+                <!-- Formulaire -->
+                <div class="lg:w-5/12 bg-white/60 rounded-2xl p-5 shadow-sm border border-pink-100">
+                    <h2 class="text-2xl font-bold text-rose-800 border-l-4 border-rose-400 pl-3 mb-5">Vos informations</h2>
+                    <form id="loveForm" class="space-y-4">
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-1">Prénom de votre partenaire</label>
+                            <input type="text" id="partnerName" required 
+                                   class="w-full px-4 py-2 rounded-full border border-pink-200 bg-white focus:border-rose-300 focus:ring-1 focus:ring-rose-300 transition"
+                                   placeholder="ex: Camille, Alex, Samia">
+                        </div>
+
+                        <!-- Détails physiques -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-1">Cheveux</label>
+                                <select id="hairColor" class="w-full px-3 py-2 rounded-full border border-pink-200 bg-white">
+                                    <option value="blonds">Blonds / Blondes</option>
+                                    <option value="bruns">Bruns / Brunes</option>
+                                    <option value="roux">Roux / Rousses</option>
+                                    <option value="noirs">Noirs / Noires</option>
+                                    <option value="autres">Autres couleurs</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-1">Yeux</label>
+                                <select id="eyeColor" class="w-full px-3 py-2 rounded-full border border-pink-200 bg-white">
+                                    <option value="bleus">Bleus</option>
+                                    <option value="verts">Verts</option>
+                                    <option value="marron">Marron / Noisette</option>
+                                    <option value="noisette">Ambrés</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-1">Taille</label>
+                                <select id="height" class="w-full px-3 py-2 rounded-full border border-pink-200 bg-white">
+                                    <option value="petite">Moins de 1m60</option>
+                                    <option value="moyenne">1m60 - 1m75</option>
+                                    <option value="grande">1m75 - 1m85</option>
+                                    <option value="tresgrande">Plus de 1m85</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-1">Style vestimentaire</label>
+                                <select id="style" class="w-full px-3 py-2 rounded-full border border-pink-200 bg-white">
+                                    <option value="decontracte">Décontracté</option>
+                                    <option value="sportif">Sportif</option>
+                                    <option value="elegant">Élégant</option>
+                                    <option value="original">Original / Créatif</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Situation relationnelle -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-1">Durée ensemble</label>
+                                <select id="duration" class="w-full px-3 py-2 rounded-full border border-pink-200 bg-white">
+                                    <option value="moins3">Moins de 3 mois</option>
+                                    <option value="3-6">3 à 6 mois</option>
+                                    <option value="6-12">6 mois à 1 an</option>
+                                    <option value="1-2">1 à 2 ans</option>
+                                    <option value="plus2">Plus de 2 ans</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-1">Fréquence des désaccords</label>
+                                <select id="arguments" class="w-full px-3 py-2 rounded-full border border-pink-200 bg-white">
+                                    <option value="jamais">Jamais</option>
+                                    <option value="rarement">Rarement</option>
+                                    <option value="parfois">Parfois</option>
+                                    <option value="souvent">Souvent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-1">Sentiment d'être compris(e) (1 = peu, 10 = totalement)</label>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="understanding" min="1" max="10" value="7" step="1" class="flex-1 accent-rose-500">
+                                <span id="understandingValue" class="bg-rose-100 px-3 py-1 rounded-full text-rose-700 font-bold w-12 text-center">7</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-1">Projets communs clairs ?</label>
+                            <select id="projects" class="w-full px-3 py-2 rounded-full border border-pink-200 bg-white">
+                                <option value="oui">Oui, projets définis</option>
+                                <option value="un peu">En réflexion</option>
+                                <option value="non">Pas encore</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold py-3 rounded-full shadow-md transition-all mt-4">
+                            Générer l'analyse complète
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Zone des résultats avec verdict -->
+                <div class="lg:w-7/12 bg-white/70 rounded-2xl p-5 shadow-sm border border-pink-100">
+                    <h2 class="text-2xl font-bold text-rose-800 border-l-4 border-rose-400 pl-3 mb-5">Indices & verdict</h2>
+                    <div id="statsContent" class="space-y-5">
+                        <div class="text-center text-gray-500 py-12 bg-rose-50/40 rounded-xl">
+                            <p class="font-medium">Remplissez le formulaire puis cliquez sur "Générer l'analyse"</p>
+                            <p class="text-sm mt-1">Un conseil personnalisé vous sera donné, y compris une éventuelle recommandation de rupture.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-pink-50/80 px-6 py-3 text-center text-xs text-gray-500 border-t border-pink-100">
+                Outil d'aide à la réflexion – se baser également sur le ressenti personnel.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Scores physiques ---
+        function getHairPoints(hair) {
+            const map = { blonds: 23, bruns: 20, roux: 26, noirs: 19, autres: 17 };
+            return map[hair] || 20;
+        }
+        function getEyePoints(eye) {
+            const map = { bleus: 24, verts: 26, marron: 20, noisette: 22 };
+            return map[eye] || 21;
+        }
+        function getHeightPoints(height) {
+            const map = { petite: 18, moyenne: 23, grande: 22, tresgrande: 19 };
+            return map[height] || 21;
+        }
+        function getStylePoints(style) {
+            const map = { decontracte: 20, sportif: 22, elegant: 25, original: 21 };
+            return map[style] || 21;
+        }
+        function computePhysicalScore(hair, eyes, height, style) {
+            let total = getHairPoints(hair) + getEyePoints(eyes) + getHeightPoints(height) + getStylePoints(style);
+            return Math.min(100, Math.floor(total));
+        }
+
+        // Score relationnel (durée, disputes, compréhension, projets)
+        function computeRelationScore(duration, argumentsFreq, understanding, projects) {
+            let durationPoints = 0;
+            switch(duration) {
+                case 'moins3': durationPoints = 15; break;
+                case '3-6': durationPoints = 32; break;
+                case '6-12': durationPoints = 48; break;
+                case '1-2': durationPoints = 72; break;
+                case 'plus2': durationPoints = 93; break;
+                default: durationPoints = 45;
+            }
+            let disputePoints = 0;
+            switch(argumentsFreq) {
+                case 'jamais': disputePoints = 100; break;
+                case 'rarement': disputePoints = 82; break;
+                case 'parfois': disputePoints = 50; break;
+                case 'souvent': disputePoints = 22; break;
+                default: disputePoints = 55;
+            }
+            let comprehensionPoints = understanding * 10;
+            let projectsPoints = 0;
+            switch(projects) {
+                case 'oui': projectsPoints = 30; break;
+                case 'un peu': projectsPoints = 15; break;
+                case 'non': projectsPoints = 0; break;
+                default: projectsPoints = 0;
+            }
+            let raw = (durationPoints * 0.35) + (disputePoints * 0.30) + (comprehensionPoints * 0.25) + (projectsPoints * 0.10);
+            return Math.min(100, Math.max(0, Math.round(raw)));
+        }
+
+        // Score passion / alchimie
+        function computePassionScore(physical, relation, hair, eyes, duration, comprehension, argumentsFreq) {
+            let base = (physical * 0.4 + relation * 0.6);
+            let bonus = 0;
+            if (hair === 'roux' && eyes === 'verts') bonus += 8;
+            if (hair === 'blonds' && eyes === 'bleus') bonus += 6;
+            if (hair === 'bruns' && eyes === 'marron') bonus += 3;
+            if (duration === 'plus2') bonus += 7;
+            if (duration === '1-2') bonus += 4;
+            if (argumentsFreq === 'parfois') bonus += 5;
+            if (comprehension >= 8) bonus += 4;
+            let final = Math.min(100, Math.max(15, Math.round(base + bonus)));
+            return final;
+        }
+
+        // Stabilité perçue
+        function computeStability(physical, relation, passion) {
+            return Math.min(100, Math.round(physical * 0.2 + relation * 0.6 + passion * 0.2));
+        }
+
+        // --- Verdict : doit-on rompre ? ---
+        // Prend en compte le score global, relation, disputes, compréhension, durée.
+        function getVerdict(globalScore, relationScore, passionScore, argumentsFreq, understanding, duration) {
+            // Drapeaux de risque
+            let redFlags = 0;
+            if (relationScore < 35) redFlags += 2;
+            if (globalScore < 40) redFlags += 2;
+            if (passionScore < 30) redFlags += 1;
+            if (argumentsFreq === 'souvent') redFlags += 2;
+            if (understanding < 4) redFlags += 2;
+            if (duration === 'moins3' && relationScore < 45) redFlags += 1;  // début difficile
+            if (argumentsFreq === 'parfois' && relationScore < 40) redFlags += 1;
+
+            // décision
+            if (redFlags >= 4 || (relationScore < 30) || (argumentsFreq === 'souvent' && understanding < 5)) {
+                return { decision: "rupture", message: "Les indicateurs montrent une forte toxicité ou incompatibilité. Une séparation semble la solution la plus saine pour vous deux." };
+            } else if (redFlags >= 2 || relationScore < 50 || (argumentsFreq === 'souvent' && relationScore < 60)) {
+                return { decision: "travail", message: "La relation est fragile mais pas condamnée. Un travail sérieux sur la communication et les compromis est nécessaire. Sinon, envisagez une rupture." };
+            } else {
+                return { decision: "rester", message: "Relation solide et épanouissante. Continuez à cultiver l'écoute et les projets communs." };
+            }
+        }
+
+        // Message personnalisé complet intégrant le verdict
+        function getFullRecommendation(partnerName, globalScore, relationScore, passionScore, argumentsFreq, understanding, duration) {
+            let verdictObj = getVerdict(globalScore, relationScore, passionScore, argumentsFreq, understanding, duration);
+            let name = partnerName.trim();
+            let baseAdvice = "";
+            if (verdictObj.decision === "rupture") {
+                baseAdvice = `RECOMMANDATION : SÉPARATION. ${verdictObj.message} Malgré les sentiments, les indices (entente faible, disputes fréquentes, manque de compréhension) suggèrent qu'une rupture pourrait vous libérer.`;
+            } else if (verdictObj.decision === "travail") {
+                baseAdvice = `RECOMMANDATION : TRAVAIL SUR LA RELATION. ${verdictObj.message} Concentrez-vous sur l'écoute active et les moments de qualité. Si rien ne change d'ici quelques mois, une rupture serait à envisager.`;
+            } else {
+                baseAdvice = `RECOMMANDATION : POURSUIVRE ENSEMBLE. ${verdictObj.message} Votre complicité est prometteuse.`;
+            }
+            // Ajout de détails contextuels
+            if (argumentsFreq === 'souvent' && relationScore < 45) {
+                baseAdvice += " Attention : les disputes récurrentes érodent le lien. Une aide extérieure (thérapie de couple) pourrait être bénéfique.";
+            }
+            if (understanding <= 3) {
+                baseAdvice += " Le sentiment de ne pas être compris(e) est très marqué : dialoguez sincerement sur vos attentes.";
+            }
+            return baseAdvice;
+        }
+
+        // Affichage de toutes les stats + verdict
+        function renderResults(partnerName, physical, relation, passion, stability, globalScore, argumentsFreq, understanding, duration) {
+            const container = document.getElementById('statsContent');
+            if (!container) return;
+
+            const verdictFull = getFullRecommendation(partnerName, globalScore, relationScore=relation, passionScore=passion, argumentsFreq, understanding, duration);
+            
+            // Fonction pour générer une ligne de statistique avec barre
+            const statRow = (label, value) => `
+                <div class="space-y-1">
+                    <div class="flex justify-between text-gray-700 font-medium">
+                        <span>${label}</span>
+                        <span class="text-rose-700 font-bold">${value}%</span>
+                    </div>
+                    <div class="w-full bg-pink-100 rounded-full h-3 overflow-hidden">
+                        <div class="progress-fill bg-gradient-to-r from-rose-400 to-pink-500 h-3 rounded-full" style="width: 0%;" data-target="${value}"></div>
+                    </div>
+                </div>
+            `;
+
+            // Couleur du verdict selon décision
+            let verdictColor = "bg-rose-100 border-rose-300 text-rose-800";
+            let verdictEmphasis = "";
+            if (verdictFull.includes("RECOMMANDATION : SÉPARATION")) {
+                verdictColor = "bg-red-100 border-red-400 text-red-800";
+                verdictEmphasis = "font-extrabold";
+            } else if (verdictFull.includes("RECOMMANDATION : TRAVAIL")) {
+                verdictColor = "bg-amber-100 border-amber-400 text-amber-800";
+            } else {
+                verdictColor = "bg-emerald-100 border-emerald-400 text-emerald-800";
+            }
+
+            container.innerHTML = `
+                <div class="space-y-4">
+                    ${statRow("Compatibilité globale", globalScore)}
+                    ${statRow("Affinité physique", physical)}
+                    ${statRow("Harmonie relationnelle", relation)}
+                    ${statRow("Passion & alchimie", passion)}
+                    ${statRow("Stabilité perçue", stability)}
+                </div>
+                
+                <div class="mt-6 p-4 rounded-xl border-2 ${verdictColor} shadow-sm">
+                    <p class="font-bold text-lg ${verdictEmphasis}">Verdict relationnel</p>
+                    <p class="mt-1 text-gray-800">${verdictFull}</p>
+                </div>
+
+                <div class="text-xs text-gray-400 text-center pt-2">
+                    Analyse basée sur les réponses fournies. Outil d'aide à la réflexion, non absolu.
+                </div>
+            `;
+
+            // Lancer l'animation des barres
+            setTimeout(() => {
+                const fills = document.querySelectorAll('.progress-fill');
+                fills.forEach(fill => {
+                    const target = parseInt(fill.getAttribute('data-target'), 10);
+                    if (!isNaN(target)) fill.style.width = target + '%';
+                });
+            }, 50);
+        }
+
+        // Gestion principale du formulaire
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            const partnerName = document.getElementById('partnerName').value.trim();
+            if (!partnerName) {
+                alert("Veuillez indiquer le prénom de votre partenaire.");
+                return;
+            }
+
+            const hair = document.getElementById('hairColor').value;
+            const eyes = document.getElementById('eyeColor').value;
+            const height = document.getElementById('height').value;
+            const style = document.getElementById('style').value;
+            const duration = document.getElementById('duration').value;
+            const argumentsFreq = document.getElementById('arguments').value;
+            const understanding = parseInt(document.getElementById('understanding').value, 10);
+            const projects = document.getElementById('projects').value;
+
+            // calculs
+            const physicalScore = computePhysicalScore(hair, eyes, height, style);
+            const relationScore = computeRelationScore(duration, argumentsFreq, understanding, projects);
+            const passionScore = computePassionScore(physicalScore, relationScore, hair, eyes, duration, understanding, argumentsFreq);
+            const stabilityScore = computeStability(physicalScore, relationScore, passionScore);
+            const globalScore = Math.min(100, Math.max(0, Math.round(relationScore * 0.6 + passionScore * 0.4)));
+
+            renderResults(partnerName, physicalScore, relationScore, passionScore, stabilityScore, globalScore, argumentsFreq, understanding, duration);
+        }
+
+        // Mise à jour valeur du slider
+        const slider = document.getElementById('understanding');
+        const sliderVal = document.getElementById('understandingValue');
+        if (slider && sliderVal) {
+            slider.addEventListener('input', (e) => { sliderVal.textContent = e.target.value; });
+        }
+
+        const form = document.getElementById('loveForm');
+        if (form) form.addEventListener('submit', handleSubmit);
+    </script>
+</body>
+</html>
